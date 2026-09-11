@@ -661,14 +661,14 @@ bow_cooldown_timer  = 0;     // cuenta regresiva activa; 0 = listo para cargar
 //     controlando el daño de la flecha al soltar (sin cambios). El jugador
 //     puede seguir manteniendo X después de que el sprite ya se ve
 //     "cargado al máximo" para alcanzar el nivel de daño más alto.
-// spr_player_bow_shoot (4 frames): se reproduce una sola vez al soltar
-// el botón y disparar; al terminar, la animación vuelve a idle/fall
+// spr_arrow_attack (8 frames: tensado + suelta): se reproduce una sola vez
+// al soltar el botón y disparar; al terminar, la animación vuelve a idle/fall
 // automáticamente (el player_state de movimiento nunca deja de
 // actualizarse durante el arco — ver switch de transición en Step_0).
 bow_charge_time_required = 40;   // frames para que el SPRITE llegue al último frame (~0.66s a 60fps) — ajustar acá para más rápido/lento
 bow_fully_charged      = false;  // true cuando bow_charge_timer llega a bow_charge_time_required (carga visual completa)
-bow_shooting           = false;  // true mientras se reproduce spr_player_bow_shoot
-bow_shoot_anim_speed   = 0.25;   // image_speed de spr_player_bow_shoot (4 fr ≈ 12 fr de juego)
+bow_shooting           = false;  // true mientras se reproduce spr_arrow_attack
+bow_shoot_anim_speed   = 0.25;   // image_speed de spr_arrow_attack (8 fr ≈ 24 fr de juego)
 bow_charge_debug_frame = -1;     // último frame de carga logueado (evita spam en el debug)
 bow_shoot_debug_frame  = -1;     // último frame de disparo logueado (evita spam en el debug)
 

@@ -78,7 +78,7 @@
   "isEcma":false,
   "LibraryEmitters":[],
   "MetaData":{
-    "IDEVersion":"2026.0.0.16",
+    "IDEVersion":"2024.14.4.222",
   },
   "name":"kick_g",
   "resources":[
@@ -157,6 +157,7 @@
     {"id":{"name":"gancho","path":"sprites/gancho/gancho.yy",},},
     {"id":{"name":"jab","path":"sprites/jab/jab.yy",},},
     {"id":{"name":"rect","path":"sprites/rect/rect.yy",},},
+    {"id":{"name":"spr_arrow_attack","path":"sprites/spr_arrow_attack/spr_arrow_attack.yy",},},
     {"id":{"name":"spr_battleroom_bridge_broken","path":"sprites/spr_battleroom_bridge_broken/spr_battleroom_bridge_broken.yy",},},
     {"id":{"name":"spr_battleroom_bridge_intact","path":"sprites/spr_battleroom_bridge_intact/spr_battleroom_bridge_intact.yy",},},
     {"id":{"name":"spr_battleroom_gate_debug","path":"sprites/spr_battleroom_gate_debug/spr_battleroom_gate_debug.yy",},},
@@ -173,6 +174,7 @@
     {"id":{"name":"spr_player_air_down_attack_1","path":"sprites/spr_player_air_down_attack_1/spr_player_air_down_attack_1.yy",},},
     {"id":{"name":"spr_player_air_down_attack_2","path":"sprites/spr_player_air_down_attack_2/spr_player_air_down_attack_2.yy",},},
     {"id":{"name":"spr_player_attack_1","path":"sprites/spr_player_attack_1/spr_player_attack_1.yy",},},
+    {"id":{"name":"spr_player_attack_2","path":"sprites/spr_player_attack_2/spr_player_attack_2.yy",},},
     {"id":{"name":"spr_player_bow_charge","path":"sprites/spr_player_bow_charge/spr_player_bow_charge.yy",},},
     {"id":{"name":"spr_player_bow_shoot","path":"sprites/spr_player_bow_shoot/spr_player_bow_shoot.yy",},},
     {"id":{"name":"spr_player_dash_end","path":"sprites/spr_player_dash_end/spr_player_dash_end.yy",},},

@@ -537,7 +537,7 @@ if (bow_release_pending && !_in_attack) {
 
             bow_cooldown_timer = bow_cooldown_frames;
 
-            // ── Animación de disparo: spr_player_bow_shoot ────
+            // ── Animación de disparo: spr_arrow_attack ────
             // Se reproduce una sola vez (ver sección ANIMACIÓN VISUAL).
             // Al terminar, vuelve automáticamente a idle/run/jump/fall
             // porque player_state nunca dejó de reflejar el movimiento real.
@@ -1566,7 +1566,7 @@ switch (player_state) {
 //
 // Prioridades (descendente):
 //   1. Daño / knockback   → hitstun-gate hace exit antes; sin código aquí
-//   2a. Arco / disparo    → spr_player_bow_shoot (once, 4 fr) — máxima prioridad,
+//   2a. Arco / disparo    → spr_arrow_attack (once, 8 fr) — máxima prioridad,
 //                           interrumpe cualquier animación anterior (incluida
 //                           la cola de dash, que de otro modo persiste vía
 //                           player_anim_state == "dash_*" aunque player_state
@@ -1613,12 +1613,13 @@ if (bow_shooting) {
     // Máxima prioridad visual del arco: interrumpe CUALQUIER animación
     // anterior (incluida la cola de dash — dash_start/loop/end — que de
     // otro modo seguiría jugando por su cuenta ignorando el arco).
-    // spr_player_bow_shoot (4 frames) se reproduce una sola vez.
+    // spr_arrow_attack (8 frames: tensado + suelta) se reproduce una sola vez.
+    // Reemplaza a spr_player_bow_shoot (4 frames) — ver docs/pixel_art_pipeline/.
     // spr_set() reinicia image_index a 0 solo la primera vez que
     // entra a este branch (cambio de sprite); en los frames
     // siguientes es no-op y la animación avanza sola.
-    var _entering_shoot = (sprite_index != spr_player_bow_shoot);
-    spr_set(spr_player_bow_shoot);
+    var _entering_shoot = (sprite_index != spr_arrow_attack);
+    spr_set(spr_arrow_attack);
     player_anim_state = "bow_shoot";
     image_speed = bow_shoot_anim_speed * get_time_scale();
     if (_entering_shoot) {
@@ -1965,7 +1966,7 @@ if (bow_shooting) {
 // algo después de este bloque lo está pisando. No debería pasar nunca
 // con la prioridad actual (arco es la rama 1a/1b, la más alta) — este
 // log es solo para detectar el problema si vuelve a aparecer.
-if (bow_shooting && sprite_index != spr_player_bow_shoot) {
+if (bow_shooting && sprite_index != spr_arrow_attack) {
     show_debug_message("[BOW DEBUG] sprite overwritten by = " + string(sprite_index));
 } else if (bow_is_charging && sprite_index != spr_player_bow_charge) {
     show_debug_message("[BOW DEBUG] sprite overwritten by = " + string(sprite_index));
