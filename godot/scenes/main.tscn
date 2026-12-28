@@ -1,0 +1,292 @@
+[gd_scene load_steps=27 format=3]
+
+[ext_resource type="Script" path="res://scripts/main.gd" id="1"]
+[ext_resource type="PackedScene" path="res://scenes/player.tscn" id="2"]
+[ext_resource type="PackedScene" path="res://scenes/platform.tscn" id="3"]
+[ext_resource type="Script" path="res://scripts/enemy.gd" id="4"]
+[ext_resource type="Script" path="res://scripts/debug_boxes.gd" id="5"]
+[ext_resource type="Script" path="res://scripts/follow_camera.gd" id="6"]
+[ext_resource type="Script" path="res://scripts/impact.gd" id="7"]
+[ext_resource type="Texture2D" path="res://assets/castle/2d/lejos.png" id="20"]
+[ext_resource type="Texture2D" path="res://assets/castle/2d/medio.png" id="21"]
+[ext_resource type="Texture2D" path="res://assets/castle/2d/fondo.png" id="22"]
+[ext_resource type="Texture2D" path="res://assets/castle/2d/juego.png" id="23"]
+[ext_resource type="Texture2D" path="res://assets/castle/2d/frente.png" id="24"]
+[ext_resource type="Shader" path="res://shaders/sky_2d.gdshader" id="30"]
+[ext_resource type="Texture2D" path="res://assets/castle/tex/mancha.png" id="31"]
+[ext_resource type="Script" path="res://scripts/mood_2d.gd" id="32"]
+[ext_resource type="Script" path="res://scripts/fire_2d.gd" id="33"]
+[ext_resource type="Script" path="res://scripts/rain_2d.gd" id="34"]
+[ext_resource type="Shader" path="res://shaders/wet_floor_2d.gdshader" id="35"]
+[ext_resource type="Shader" path="res://shaders/air_2d.gdshader" id="36"]
+[ext_resource type="Shader" path="res://shaders/vignette.gdshader" id="37"]
+
+[sub_resource type="Environment" id="env"]
+background_mode = 4
+background_canvas_max_layer = 0
+glow_enabled = true
+glow_intensity = 0.7
+glow_hdr_threshold = 1.05
+adjustment_enabled = true
+adjustment_contrast = 1.05
+adjustment_saturation = 1.12
+
+[sub_resource type="ShaderMaterial" id="wet"]
+shader = ExtResource("35")
+shader_parameter/blotch = ExtResource("31")
+
+[sub_resource type="ShaderMaterial" id="air"]
+shader = ExtResource("36")
+shader_parameter/blotch = ExtResource("31")
+
+[sub_resource type="ShaderMaterial" id="vignette"]
+shader = ExtResource("37")
+
+[sub_resource type="ShaderMaterial" id="sky_material"]
+shader = ExtResource("30")
+shader_parameter/blotch = ExtResource("31")
+
+[node name="Main" type="Node2D"]
+script = ExtResource("1")
+
+[node name="Sky" type="CanvasLayer" parent="."]
+layer = -10
+
+[node name="Paint" type="ColorRect" parent="Sky"]
+material = SubResource("sky_material")
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+mouse_filter = 2
+
+[node name="Far" type="Parallax2D" parent="."]
+z_index = -30
+scroll_scale = Vector2(0.3, 0.3)
+
+[node name="Picture" type="Sprite2D" parent="Far"]
+position = Vector2(-60, -970.4)
+texture = ExtResource("20")
+centered = false
+
+[node name="Middle" type="Parallax2D" parent="."]
+z_index = -20
+scroll_scale = Vector2(0.6, 0.6)
+
+[node name="Picture" type="Sprite2D" parent="Middle"]
+position = Vector2(-100, -128.8)
+texture = ExtResource("21")
+centered = false
+
+[node name="Back" type="Sprite2D" parent="."]
+z_index = -10
+position = Vector2(-150, -700)
+texture = ExtResource("22")
+centered = false
+
+[node name="Ground" type="Sprite2D" parent="."]
+z_index = -5
+position = Vector2(-150, -700)
+texture = ExtResource("23")
+centered = false
+
+[node name="Front" type="Sprite2D" parent="."]
+z_index = 10
+position = Vector2(-150, 800)
+texture = ExtResource("24")
+centered = false
+
+[node name="Mood" type="WorldEnvironment" parent="." node_paths=PackedStringArray("figures")]
+environment = SubResource("env")
+script = ExtResource("32")
+figures = [NodePath("../Player"), NodePath("../Dummy"), NodePath("../Dummy2"), NodePath("../Shooter")]
+
+[node name="Fires" type="Node2D" parent="."]
+z_index = -6
+
+[node name="Torch1" type="Node2D" parent="Fires"]
+position = Vector2(640.0, 572)
+script = ExtResource("33")
+size = 74
+
+[node name="Torch2" type="Node2D" parent="Fires"]
+position = Vector2(1935.0000000000002, 682)
+script = ExtResource("33")
+size = 74
+
+[node name="Torch3" type="Node2D" parent="Fires"]
+position = Vector2(4385.0, 572)
+script = ExtResource("33")
+size = 74
+
+[node name="Torch4" type="Node2D" parent="Fires"]
+position = Vector2(4935.0, 572)
+script = ExtResource("33")
+size = 74
+
+[node name="Brazier1" type="Node2D" parent="Fires"]
+position = Vector2(1520.0, 792)
+script = ExtResource("33")
+size = 98
+
+[node name="Brazier2" type="Node2D" parent="Fires"]
+position = Vector2(2460.0, 792)
+script = ExtResource("33")
+size = 98
+
+[node name="Brazier3" type="Node2D" parent="Fires"]
+position = Vector2(3690.0, 792)
+script = ExtResource("33")
+size = 98
+
+[node name="WetFloor" type="ColorRect" parent="."]
+z_index = -4
+material = SubResource("wet")
+offset_top = 865.0
+offset_right = 5200.0
+offset_bottom = 912.0
+mouse_filter = 2
+
+[node name="Air" type="ColorRect" parent="."]
+z_index = 8
+material = SubResource("air")
+offset_left = -220.0
+offset_top = -700.0
+offset_right = 5420.0
+offset_bottom = 1100.0
+mouse_filter = 2
+
+[node name="Rain" type="Node2D" parent="." node_paths=PackedStringArray("camera")]
+z_index = 12
+script = ExtResource("34")
+camera = NodePath("../Camera")
+
+[node name="Lens" type="CanvasLayer" parent="."]
+layer = 0
+
+[node name="Vignette" type="ColorRect" parent="Lens"]
+material = SubResource("vignette")
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+mouse_filter = 2
+
+[node name="Level" type="Node2D" parent="."]
+
+[node name="Floor" parent="Level" instance=ExtResource("3")]
+position = Vector2(-600, 900)
+size = Vector2(6400, 500)
+shown = false
+
+[node name="WallLeft" parent="Level" instance=ExtResource("3")]
+position = Vector2(-600, -400)
+size = Vector2(600, 1300)
+shown = false
+
+[node name="WallRight" parent="Level" instance=ExtResource("3")]
+position = Vector2(5200, -400)
+size = Vector2(600, 1300)
+shown = false
+
+[node name="Step1" parent="Level" instance=ExtResource("3")]
+position = Vector2(1180, 740)
+size = Vector2(256, 32)
+shown = false
+
+[node name="Step2" parent="Level" instance=ExtResource("3")]
+position = Vector2(1480, 590)
+size = Vector2(192, 32)
+shown = false
+
+[node name="ShaftLeft" parent="Level" instance=ExtResource("3")]
+position = Vector2(1800, 220)
+size = Vector2(64, 500)
+shown = false
+
+[node name="ShaftRight" parent="Level" instance=ExtResource("3")]
+position = Vector2(2070, 220)
+size = Vector2(64, 500)
+shown = false
+
+[node name="ShaftTop" parent="Level" instance=ExtResource("3")]
+position = Vector2(2134, 220)
+size = Vector2(260, 32)
+shown = false
+
+[node name="LowTunnel" parent="Level" instance=ExtResource("3")]
+position = Vector2(2560, 560)
+size = Vector2(384, 244)
+shown = false
+
+[node name="SignCombo" type="Label" parent="Level"]
+theme_override_colors/font_outline_color = Color(0.14, 0.11, 0.14, 1)
+theme_override_constants/outline_size = 8
+offset_left = 560.0
+offset_top = 590.0
+theme_override_font_sizes/font_size = 30
+text = "Combo: Z Z Z"
+
+[node name="SignWall" type="Label" parent="Level"]
+theme_override_colors/font_outline_color = Color(0.14, 0.11, 0.14, 1)
+theme_override_constants/outline_size = 8
+offset_left = 1500.0
+offset_top = 500.0
+theme_override_font_sizes/font_size = 30
+text = "Salto en la pared"
+
+[node name="SignRoll" type="Label" parent="Level"]
+theme_override_colors/font_outline_color = Color(0.14, 0.11, 0.14, 1)
+theme_override_constants/outline_size = 8
+offset_left = 2620.0
+offset_top = 500.0
+theme_override_font_sizes/font_size = 30
+text = "Pasar con roll (A)"
+
+[node name="SignParry" type="Label" parent="Level"]
+theme_override_colors/font_outline_color = Color(0.14, 0.11, 0.14, 1)
+theme_override_constants/outline_size = 8
+offset_left = 3500.0
+offset_top = 650.0
+theme_override_font_sizes/font_size = 30
+text = "C justo antes del disparo = parry"
+
+[node name="Dummy" type="Node2D" parent="."]
+position = Vector2(700, 900)
+script = ExtResource("4")
+
+[node name="Dummy2" type="Node2D" parent="."]
+position = Vector2(3250, 900)
+script = ExtResource("4")
+
+[node name="Shooter" type="Node2D" parent="."]
+position = Vector2(4700, 900)
+script = ExtResource("4")
+shoots = true
+
+[node name="Player" parent="." instance=ExtResource("2")]
+position = Vector2(400, 900)
+
+[node name="DebugBoxes" type="Node2D" parent="." node_paths=PackedStringArray("player")]
+visible = false
+script = ExtResource("5")
+player = NodePath("../Player")
+
+[node name="Camera" type="Camera2D" parent="." node_paths=PackedStringArray("player")]
+limit_left = -120
+limit_right = 5320
+limit_bottom = 1080
+script = ExtResource("6")
+player = NodePath("../Player")
+
+[node name="Impact" type="Node" parent="." node_paths=PackedStringArray("player", "camera")]
+script = ExtResource("7")
+player = NodePath("../Player")
+camera = NodePath("../Camera")
+
+[node name="Hud" type="CanvasLayer" parent="."]
+
+[node name="Help" type="Label" parent="Hud"]
+offset_left = 24.0
+offset_top = 18.0
+theme_override_colors/font_outline_color = Color(0.14, 0.11, 0.14, 1)
+theme_override_constants/outline_size = 8
+theme_override_font_sizes/font_size = 24

@@ -139,6 +139,13 @@ Objetivos:
 - Transiciones cinematicas.
 - Encuadres para bosses y ataques especiales.
 
+## Otras Carpetas Del Repo
+
+El juego de GameMaker es la raiz del repo (`kick_g.yyp`). Estas carpetas son aparte y GameMaker no las usa:
+
+- `godot/`: prueba del player en Godot, en 2D y 3D. Abrir `godot/project.godot`.
+- `blender/`: modelo del personaje, castillo de prueba, animaciones y scripts que generan los dibujos y el modelo 3D que usa `godot/`.
+
 ## Estado Del Proyecto
 
 Este README describe la vision y convenciones de diseno del proyecto.

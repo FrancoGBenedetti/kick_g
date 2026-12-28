@@ -1,0 +1,188 @@
+[gd_scene load_steps=6 format=3]
+
+[ext_resource type="Script" path="res://scripts/menu.gd" id="1"]
+[ext_resource type="PackedScene" path="res://assets/player_3d/player.glb" id="2"]
+
+[sub_resource type="StyleBoxFlat" id="card"]
+bg_color = Color(0.80, 0.81, 0.83, 1)
+border_width_left = 4
+border_width_top = 4
+border_width_right = 4
+border_width_bottom = 4
+border_color = Color(0.14, 0.11, 0.14, 1)
+corner_radius_top_left = 10
+corner_radius_top_right = 10
+corner_radius_bottom_right = 10
+corner_radius_bottom_left = 10
+
+[sub_resource type="StyleBoxFlat" id="card_on"]
+bg_color = Color(0.90, 0.89, 0.87, 1)
+border_width_left = 4
+border_width_top = 4
+border_width_right = 4
+border_width_bottom = 4
+border_color = Color(0.14, 0.11, 0.14, 1)
+corner_radius_top_left = 10
+corner_radius_top_right = 10
+corner_radius_bottom_right = 10
+corner_radius_bottom_left = 10
+
+[sub_resource type="StyleBoxFlat" id="focus"]
+draw_center = false
+bg_color = Color(1, 1, 1, 1)
+border_width_left = 10
+border_width_top = 10
+border_width_right = 10
+border_width_bottom = 10
+border_color = Color(0.45, 0.25, 0.51, 1)
+corner_radius_top_left = 10
+corner_radius_top_right = 10
+corner_radius_bottom_right = 10
+corner_radius_bottom_left = 10
+
+[node name="Menu" type="Control"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+script = ExtResource("1")
+
+[node name="Title" type="Label" parent="."]
+layout_mode = 1
+anchors_preset = 10
+anchor_right = 1.0
+offset_top = 70.0
+offset_bottom = 170.0
+theme_override_colors/font_outline_color = Color(0.14, 0.11, 0.14, 1)
+theme_override_constants/outline_size = 14
+theme_override_font_sizes/font_size = 64
+text = "¿Cómo quieres jugar?"
+horizontal_alignment = 1
+
+[node name="Cards" type="HBoxContainer" parent="."]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -560.0
+offset_top = -290.0
+offset_right = 560.0
+offset_bottom = 310.0
+theme_override_constants/separation = 80
+
+[node name="Card2D" type="Button" parent="Cards"]
+custom_minimum_size = Vector2(520, 600)
+layout_mode = 2
+theme_override_styles/normal = SubResource("card")
+theme_override_styles/hover = SubResource("card_on")
+theme_override_styles/pressed = SubResource("card_on")
+theme_override_styles/focus = SubResource("focus")
+
+[node name="Title" type="Label" parent="Cards/Card2D"]
+layout_mode = 1
+anchors_preset = 12
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_top = -150.0
+offset_bottom = -60.0
+theme_override_colors/font_color = Color(0.14, 0.11, 0.14, 1)
+theme_override_font_sizes/font_size = 72
+text = "2D"
+horizontal_alignment = 1
+
+[node name="Sub" type="Label" parent="Cards/Card2D"]
+layout_mode = 1
+anchors_preset = 12
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_top = -62.0
+offset_bottom = -22.0
+theme_override_colors/font_color = Color(0.3, 0.26, 0.28, 1)
+theme_override_font_sizes/font_size = 26
+text = "De lado, como el juego"
+horizontal_alignment = 1
+
+[node name="Preview" type="TextureRect" parent="Cards/Card2D"]
+layout_mode = 1
+anchors_preset = 10
+anchor_right = 1.0
+offset_top = 10.0
+offset_bottom = 450.0
+mouse_filter = 2
+expand_mode = 1
+stretch_mode = 5
+
+[node name="Card3D" type="Button" parent="Cards"]
+custom_minimum_size = Vector2(520, 600)
+layout_mode = 2
+theme_override_styles/normal = SubResource("card")
+theme_override_styles/hover = SubResource("card_on")
+theme_override_styles/pressed = SubResource("card_on")
+theme_override_styles/focus = SubResource("focus")
+
+[node name="Title" type="Label" parent="Cards/Card3D"]
+layout_mode = 1
+anchors_preset = 12
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_top = -150.0
+offset_bottom = -60.0
+theme_override_colors/font_color = Color(0.14, 0.11, 0.14, 1)
+theme_override_font_sizes/font_size = 72
+text = "3D"
+horizontal_alignment = 1
+
+[node name="Sub" type="Label" parent="Cards/Card3D"]
+layout_mode = 1
+anchors_preset = 12
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_top = -62.0
+offset_bottom = -22.0
+theme_override_colors/font_color = Color(0.3, 0.26, 0.28, 1)
+theme_override_font_sizes/font_size = 26
+text = "Cámara libre, en todas direcciones"
+horizontal_alignment = 1
+
+[node name="Preview" type="SubViewportContainer" parent="Cards/Card3D"]
+layout_mode = 1
+anchors_preset = 10
+anchor_right = 1.0
+offset_top = 10.0
+offset_bottom = 450.0
+mouse_filter = 2
+stretch = true
+
+[node name="World" type="SubViewport" parent="Cards/Card3D/Preview"]
+own_world_3d = true
+transparent_bg = true
+handle_input_locally = false
+msaa_3d = 2
+size = Vector2i(520, 440)
+render_target_update_mode = 4
+
+[node name="Model" parent="Cards/Card3D/Preview/World" instance=ExtResource("2")]
+
+[node name="Camera" type="Camera3D" parent="Cards/Card3D/Preview/World"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.0, 5)
+fov = 28.0
+
+[node name="Hint" type="Label" parent="."]
+layout_mode = 1
+anchors_preset = 12
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_top = -80.0
+offset_bottom = -30.0
+theme_override_colors/font_outline_color = Color(0.14, 0.11, 0.14, 1)
+theme_override_constants/outline_size = 8
+theme_override_font_sizes/font_size = 26
+text = "Flechas y Enter, clic, o las teclas 2 y 3   ·   Esc dentro del juego vuelve aquí"
+horizontal_alignment = 1

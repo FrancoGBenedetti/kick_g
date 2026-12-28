@@ -1,0 +1,392 @@
+{
+ "toon_skin": {
+  "light": [
+   186,
+   178,
+   178
+  ],
+  "shade": [
+   134,
+   126,
+   130
+  ],
+  "ink": false
+ },
+ "toon_hat": {
+  "light": [
+   44,
+   42,
+   43
+  ],
+  "shade": [
+   24,
+   23,
+   25
+  ],
+  "ink": false
+ },
+ "toon_white": {
+  "light": [
+   255,
+   253,
+   250
+  ],
+  "shade": [
+   204,
+   192,
+   194
+  ],
+  "ink": false
+ },
+ "toon_eye_white": {
+  "light": [
+   255,
+   255,
+   255
+  ],
+  "shade": [
+   255,
+   255,
+   255
+  ],
+  "ink": false
+ },
+ "toon_red_eye": {
+  "light": [
+   190,
+   28,
+   28
+  ],
+  "shade": [
+   190,
+   28,
+   28
+  ],
+  "ink": false
+ },
+ "toon_cape": {
+  "light": [
+   116,
+   64,
+   130
+  ],
+  "shade": [
+   74,
+   38,
+   88
+  ],
+  "ink": false
+ },
+ "toon_cape_in": {
+  "light": [
+   68,
+   36,
+   82
+  ],
+  "shade": [
+   48,
+   25,
+   60
+  ],
+  "ink": false
+ },
+ "toon_leather": {
+  "light": [
+   146,
+   86,
+   42
+  ],
+  "shade": [
+   102,
+   56,
+   28
+  ],
+  "ink": false
+ },
+ "toon_leather_dark": {
+  "light": [
+   92,
+   50,
+   26
+  ],
+  "shade": [
+   66,
+   36,
+   20
+  ],
+  "ink": false
+ },
+ "toon_ink": {
+  "light": [
+   20,
+   16,
+   20
+  ],
+  "shade": [
+   20,
+   16,
+   20
+  ],
+  "ink": false
+ },
+ "toon_skin_line": {
+  "light": [
+   98,
+   86,
+   98
+  ],
+  "shade": [
+   98,
+   86,
+   98
+  ],
+  "ink": false
+ },
+ "toon_cloth_line": {
+  "light": [
+   158,
+   142,
+   150
+  ],
+  "shade": [
+   158,
+   142,
+   150
+  ],
+  "ink": false
+ },
+ "toon_cape_line": {
+  "light": [
+   56,
+   26,
+   70
+  ],
+  "shade": [
+   56,
+   26,
+   70
+  ],
+  "ink": false
+ },
+ "toon_cape_in_line": {
+  "light": [
+   34,
+   16,
+   44
+  ],
+  "shade": [
+   34,
+   16,
+   44
+  ],
+  "ink": false
+ },
+ "toon_leather_line": {
+  "light": [
+   78,
+   40,
+   22
+  ],
+  "shade": [
+   78,
+   40,
+   22
+  ],
+  "ink": false
+ },
+ "toon_hat_line": {
+  "light": [
+   14,
+   12,
+   15
+  ],
+  "shade": [
+   14,
+   12,
+   15
+  ],
+  "ink": false
+ },
+ "toon_red_line": {
+  "light": [
+   112,
+   12,
+   18
+  ],
+  "shade": [
+   112,
+   12,
+   18
+  ],
+  "ink": false
+ },
+ "toon_red": {
+  "light": [
+   226,
+   38,
+   26
+  ],
+  "shade": [
+   160,
+   20,
+   20
+  ],
+  "ink": false
+ },
+ "toon_shaft": {
+  "light": [
+   78,
+   76,
+   76
+  ],
+  "shade": [
+   40,
+   40,
+   40
+  ],
+  "ink": false
+ },
+ "toon_steel": {
+  "light": [
+   226,
+   226,
+   214
+  ],
+  "shade": [
+   160,
+   164,
+   160
+  ],
+  "ink": false
+ },
+ "toon_slash": {
+  "light": [
+   255,
+   255,
+   250
+  ],
+  "shade": [
+   255,
+   255,
+   250
+  ],
+  "ink": false
+ },
+ "toon_slash_edge": {
+  "light": [
+   206,
+   206,
+   214
+  ],
+  "shade": [
+   206,
+   206,
+   214
+  ],
+  "ink": false
+ },
+ "toon_spark": {
+  "light": [
+   255,
+   214,
+   72
+  ],
+  "shade": [
+   255,
+   214,
+   72
+  ],
+  "ink": false
+ },
+ "toon_shine": {
+  "light": [
+   250,
+   120,
+   96
+  ],
+  "shade": [
+   250,
+   120,
+   96
+  ],
+  "ink": false
+ },
+ "toon_ink_warm": {
+  "light": [
+   20,
+   14,
+   22
+  ],
+  "shade": [
+   20,
+   14,
+   22
+  ],
+  "ink": true
+ },
+ "toon_ink_skin": {
+  "light": [
+   46,
+   36,
+   50
+  ],
+  "shade": [
+   46,
+   36,
+   50
+  ],
+  "ink": true
+ },
+ "toon_ink_cape": {
+  "light": [
+   34,
+   14,
+   46
+  ],
+  "shade": [
+   34,
+   14,
+   46
+  ],
+  "ink": true
+ },
+ "toon_ink_cloth": {
+  "light": [
+   74,
+   58,
+   68
+  ],
+  "shade": [
+   74,
+   58,
+   68
+  ],
+  "ink": true
+ },
+ "toon_ink_leather": {
+  "light": [
+   50,
+   26,
+   18
+  ],
+  "shade": [
+   50,
+   26,
+   18
+  ],
+  "ink": true
+ },
+ "toon_ink_red": {
+  "light": [
+   72,
+   8,
+   16
+  ],
+  "shade": [
+   72,
+   8,
+   16
+  ],
+  "ink": true
+ }
+}

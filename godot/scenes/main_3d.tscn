@@ -1,0 +1,486 @@
+[gd_scene load_steps=29 format=3]
+
+[ext_resource type="Script" path="res://scripts/3d/main_3d.gd" id="1"]
+[ext_resource type="PackedScene" path="res://scenes/player_3d.tscn" id="2"]
+[ext_resource type="PackedScene" path="res://scenes/block_3d.tscn" id="3"]
+[ext_resource type="Script" path="res://scripts/3d/enemy_3d.gd" id="4"]
+[ext_resource type="Script" path="res://scripts/3d/follow_camera_3d.gd" id="6"]
+[ext_resource type="Script" path="res://scripts/impact.gd" id="7"]
+[ext_resource type="Script" path="res://scripts/3d/blob_shadow.gd" id="8"]
+[ext_resource type="Script" path="res://scripts/3d/thrust_marker_3d.gd" id="9"]
+[ext_resource type="PackedScene" path="res://assets/castle/patio.glb" id="10"]
+[ext_resource type="Script" path="res://scripts/3d/castle_model.gd" id="11"]
+[ext_resource type="Shader" path="res://shaders/sky.gdshader" id="12"]
+[ext_resource type="Script" path="res://scripts/3d/fire_3d.gd" id="13"]
+[ext_resource type="Script" path="res://scripts/3d/rain_3d.gd" id="14"]
+[ext_resource type="Script" path="res://scripts/3d/mood_3d.gd" id="15"]
+[ext_resource type="Texture2D" path="res://assets/castle/tex/mancha.png" id="16"]
+[ext_resource type="Shader" path="res://shaders/vignette.gdshader" id="17"]
+
+[sub_resource type="ShaderMaterial" id="sky_material"]
+shader = ExtResource("12")
+shader_parameter/blotch = ExtResource("16")
+
+[sub_resource type="Sky" id="sky"]
+sky_material = SubResource("sky_material")
+process_mode = 1
+radiance_size = 2
+
+[sub_resource type="Environment" id="env"]
+background_mode = 2
+sky = SubResource("sky")
+ambient_light_source = 3
+ambient_light_color = Color(0.42, 0.50, 0.64, 1)
+ambient_light_energy = 0.75
+reflected_light_source = 2
+tonemap_mode = 3
+tonemap_exposure = 1.15
+tonemap_white = 6.0
+ssr_enabled = true
+ssr_max_steps = 72
+ssr_fade_in = 0.05
+ssao_enabled = true
+ssao_radius = 0.6
+ssao_intensity = 2.4
+glow_enabled = true
+glow_intensity = 0.7
+glow_bloom = 0.02
+glow_hdr_threshold = 1.1
+fog_enabled = true
+fog_light_color = Color(0.13, 0.17, 0.23, 1)
+fog_density = 0.0045
+fog_sky_affect = 0.0
+volumetric_fog_enabled = true
+volumetric_fog_density = 0.009
+volumetric_fog_albedo = Color(0.82, 0.87, 0.95, 1)
+volumetric_fog_anisotropy = 0.55
+volumetric_fog_length = 48.0
+volumetric_fog_ambient_inject = 0.25
+adjustment_enabled = true
+adjustment_contrast = 1.06
+adjustment_saturation = 1.12
+
+[sub_resource type="ShaderMaterial" id="vignette"]
+shader = ExtResource("17")
+
+[sub_resource type="StandardMaterial3D" id="blob"]
+transparency = 1
+shading_mode = 0
+albedo_color = Color(0.05, 0.04, 0.07, 0.38)
+
+[sub_resource type="CylinderMesh" id="blob_mesh"]
+material = SubResource("blob")
+top_radius = 0.3
+bottom_radius = 0.3
+height = 0.01
+radial_segments = 24
+rings = 1
+
+[node name="Main3D" type="Node3D"]
+script = ExtResource("1")
+
+[node name="Environment" type="WorldEnvironment" parent="." node_paths=PackedStringArray("player")]
+environment = SubResource("env")
+script = ExtResource("15")
+player = NodePath("../Player")
+
+[node name="Moon" type="DirectionalLight3D" parent="."]
+transform = Transform3D(-0.7481, 0.3975, -0.5314, 0.0000, 0.8007, 0.5990, 0.6636, 0.4481, -0.5990, 0, 12, 0)
+light_color = Color(0.70, 0.81, 1, 1)
+light_energy = 1.35
+light_volumetric_fog_energy = 1.5
+light_specular = 0.35
+light_angular_distance = 0.6
+shadow_enabled = true
+shadow_bias = 0.05
+shadow_normal_bias = 1.5
+directional_shadow_max_distance = 60.0
+
+[node name="Castle" parent="." instance=ExtResource("10")]
+script = ExtResource("11")
+
+[node name="Fires" type="Node3D" parent="."]
+
+[node name="GateL" type="Node3D" parent="Fires"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.75, 3.2, -23.34)
+script = ExtResource("13")
+size = 0.7
+energy = 3.2
+reach = 10
+shadows = true
+
+[node name="GateR" type="Node3D" parent="Fires"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.75, 3.2, -23.34)
+script = ExtResource("13")
+size = 0.7
+energy = 3.2
+reach = 10
+shadows = true
+
+[node name="Shaft" type="Node3D" parent="Fires"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 10.3, 2.5, -9.08)
+script = ExtResource("13")
+size = 0.6
+energy = 2.2
+reach = 7
+shadows = false
+
+[node name="Drain" type="Node3D" parent="Fires"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -6.9, 0.85, 4.6)
+script = ExtResource("13")
+size = 0.95
+energy = 3.6
+reach = 10
+shadows = true
+
+[node name="Steps" type="Node3D" parent="Fires"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 19.6, 0.85, 7.4)
+script = ExtResource("13")
+size = 0.95
+energy = 3.6
+reach = 11
+shadows = true
+
+[node name="CornerNW" type="Node3D" parent="Fires"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -15.5, 0.85, -21)
+script = ExtResource("13")
+size = 0.95
+energy = 3.4
+reach = 10
+shadows = false
+
+[node name="SouthE" type="Node3D" parent="Fires"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 6.8, 0.85, 21.6)
+script = ExtResource("13")
+size = 0.95
+energy = 3.6
+reach = 10
+shadows = false
+
+[node name="SouthW" type="Node3D" parent="Fires"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -7.2, 0.85, 21.6)
+script = ExtResource("13")
+size = 0.95
+energy = 3.6
+reach = 10
+shadows = false
+
+[node name="GateBeam" type="SpotLight3D" parent="Fires"]
+transform = Transform3D(-1, 0, 0, 0, 0.9659, 0.2588, 0, 0.2588, -0.9659, 0, 3.4, -26.3)
+light_color = Color(1, 0.52, 0.2, 1)
+light_energy = 14.0
+light_volumetric_fog_energy = 3.0
+shadow_enabled = true
+spot_range = 18.0
+spot_angle = 38.0
+
+[node name="Rain" type="Node3D" parent="." node_paths=PackedStringArray("camera")]
+script = ExtResource("14")
+camera = NodePath("../Camera")
+
+[node name="Level" type="Node3D" parent="."]
+
+[node name="Floor" parent="Level" instance=ExtResource("3")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -1, 0)
+size = Vector3(48, 1, 48)
+shown = false
+
+[node name="WallN" parent="Level" instance=ExtResource("3")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -24.2)
+size = Vector3(50, 16, 1)
+shown = false
+
+[node name="WallS" parent="Level" instance=ExtResource("3")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 24.5)
+size = Vector3(50, 16, 1)
+shown = false
+
+[node name="WallE" parent="Level" instance=ExtResource("3")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 24.5, 0, 0)
+size = Vector3(1, 16, 48)
+shown = false
+
+[node name="WallW" parent="Level" instance=ExtResource("3")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -24.5, 0, 0)
+size = Vector3(1, 16, 48)
+shown = false
+
+[node name="Step1" parent="Level" instance=ExtResource("3")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 8, 0, 4)
+size = Vector3(3, 1.4, 3)
+shown = false
+
+[node name="Step2" parent="Level" instance=ExtResource("3")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 12, 0, 2)
+size = Vector3(3, 2.8, 3)
+shown = false
+
+[node name="Step3" parent="Level" instance=ExtResource("3")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 16, 0, 4)
+size = Vector3(3, 4.2, 3)
+shown = false
+
+[node name="ShaftLeft" parent="Level" instance=ExtResource("3")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 8.5, 0, -8)
+size = Vector3(0.8, 6, 3)
+shown = false
+
+[node name="ShaftRight" parent="Level" instance=ExtResource("3")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 12.1, 0, -8)
+size = Vector3(0.8, 6, 3)
+shown = false
+
+[node name="ShaftBack" parent="Level" instance=ExtResource("3")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 10.3, 0, -9.9)
+size = Vector3(4.4, 8.4, 0.8)
+shown = false
+
+[node name="ShaftTop" parent="Level" instance=ExtResource("3")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 14.5, 5.4, -8)
+size = Vector3(4, 0.6, 3)
+shown = false
+
+[node name="TunnelTop" parent="Level" instance=ExtResource("3")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -10, 0.95, 0)
+size = Vector3(4, 1.6, 5)
+shown = false
+
+[node name="TunnelL" parent="Level" instance=ExtResource("3")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -12.3, 0, 0)
+size = Vector3(0.6, 2.55, 5)
+shown = false
+
+[node name="TunnelR" parent="Level" instance=ExtResource("3")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -7.7, 0, 0)
+size = Vector3(0.6, 2.55, 5)
+shown = false
+
+[node name="Cover" parent="Level" instance=ExtResource("3")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -5, 0, -14)
+size = Vector3(3, 1.3, 0.8)
+shown = false
+
+[node name="ShaftPillar" parent="Level" instance=ExtResource("3")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 15.95, 0, -8)
+size = Vector3(0.7, 5.4, 0.7)
+shown = false
+
+[node name="TowerNW" parent="Level" instance=ExtResource("3")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -22.6, 0, -22.6)
+size = Vector3(3.2, 16, 3.2)
+shown = false
+
+[node name="TowerNE" parent="Level" instance=ExtResource("3")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 22.6, 0, -22.6)
+size = Vector3(3.2, 16, 3.2)
+shown = false
+
+[node name="ButtressL" parent="Level" instance=ExtResource("3")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -5.4, 0, -23.6)
+size = Vector3(1.5, 7.6, 0.8)
+shown = false
+
+[node name="ButtressR" parent="Level" instance=ExtResource("3")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5.4, 0, -23.6)
+size = Vector3(1.5, 7.6, 0.8)
+shown = false
+
+[node name="ButtressE" parent="Level" instance=ExtResource("3")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 15.5, 0, -23.6)
+size = Vector3(1.5, 5.8, 0.8)
+shown = false
+
+[node name="ButtressW" parent="Level" instance=ExtResource("3")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -20.5, 0, -23.6)
+size = Vector3(1.5, 5.8, 0.8)
+shown = false
+
+[node name="Cart" parent="Level" instance=ExtResource("3")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 17.8, 0, -13.9)
+size = Vector3(2.8, 1.4, 1.4)
+shown = false
+
+[node name="TreeW" parent="Level" instance=ExtResource("3")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -20.5, 0, 19.5)
+size = Vector3(0.6, 6, 0.6)
+shown = false
+
+[node name="TreeE" parent="Level" instance=ExtResource("3")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 20.6, 0, 19.8)
+size = Vector3(0.6, 6, 0.6)
+shown = false
+
+[node name="BrazierDrain" parent="Level" instance=ExtResource("3")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -6.9, 0, 4.6)
+size = Vector3(0.6, 1, 0.6)
+shown = false
+
+[node name="BrazierSteps" parent="Level" instance=ExtResource("3")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 19.6, 0, 7.4)
+size = Vector3(0.6, 1, 0.6)
+shown = false
+
+[node name="BrazierNW" parent="Level" instance=ExtResource("3")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -15.5, 0, -21)
+size = Vector3(0.6, 1, 0.6)
+shown = false
+
+[node name="BrazierSE" parent="Level" instance=ExtResource("3")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 6.8, 0, 21.6)
+size = Vector3(0.6, 1, 0.6)
+shown = false
+
+[node name="BrazierSW" parent="Level" instance=ExtResource("3")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -7.2, 0, 21.6)
+size = Vector3(0.6, 1, 0.6)
+shown = false
+
+[node name="Column1" parent="Level" instance=ExtResource("3")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -19.5, 0, -11)
+size = Vector3(0.9, 5.2, 0.9)
+shown = false
+
+[node name="Column2" parent="Level" instance=ExtResource("3")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -19.5, 0, -1)
+size = Vector3(0.9, 2.2, 0.9)
+shown = false
+
+[node name="Column3" parent="Level" instance=ExtResource("3")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -19.5, 0, 9)
+size = Vector3(0.9, 3.9, 0.9)
+shown = false
+
+[node name="Column4" parent="Level" instance=ExtResource("3")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 20.6, 0, -4)
+size = Vector3(0.9, 4.6, 0.9)
+shown = false
+
+[node name="Column5" parent="Level" instance=ExtResource("3")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 20.6, 0, 1.5)
+size = Vector3(0.9, 1.6, 0.9)
+shown = false
+
+[node name="SignCombo" type="Label3D" parent="Level"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.9, -1.5)
+pixel_size = 0.006
+billboard = 1
+modulate = Color(1, 1, 1, 1)
+outline_modulate = Color(0.14, 0.11, 0.14, 1)
+text = "Combo: clic izq x3
+Salta + E = estocada"
+font_size = 64
+outline_size = 20
+
+[node name="SignSteps" type="Label3D" parent="Level"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 8, 2.6, 4)
+pixel_size = 0.006
+billboard = 1
+modulate = Color(1, 1, 1, 1)
+outline_modulate = Color(0.14, 0.11, 0.14, 1)
+text = "Salto"
+font_size = 64
+outline_size = 20
+
+[node name="SignWall" type="Label3D" parent="Level"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 10.3, 4.2, -5.4)
+pixel_size = 0.006
+billboard = 1
+modulate = Color(1, 1, 1, 1)
+outline_modulate = Color(0.14, 0.11, 0.14, 1)
+text = "Salto en la pared"
+font_size = 64
+outline_size = 20
+
+[node name="SignRoll" type="Label3D" parent="Level"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -10, 3.2, 2.8)
+pixel_size = 0.006
+billboard = 1
+modulate = Color(1, 1, 1, 1)
+outline_modulate = Color(0.14, 0.11, 0.14, 1)
+text = "Pasar con roll (Q)"
+font_size = 64
+outline_size = 20
+
+[node name="SignParry" type="Label3D" parent="Level"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 4.6, -17)
+pixel_size = 0.006
+billboard = 1
+modulate = Color(1, 1, 1, 1)
+outline_modulate = Color(0.14, 0.11, 0.14, 1)
+text = "Clic der justo antes del disparo = parry"
+font_size = 64
+outline_size = 20
+
+[node name="Dummy" type="Node3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 1.5)
+script = ExtResource("4")
+
+[node name="Dummy2" type="Node3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.2, 0, -0.5)
+script = ExtResource("4")
+
+[node name="Dummy3" type="Node3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.2, 0, -0.5)
+script = ExtResource("4")
+
+[node name="DummyHigh" type="Node3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 16, 4.2, 4)
+script = ExtResource("4")
+
+[node name="Shooter" type="Node3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -18)
+script = ExtResource("4")
+shoots = true
+
+[node name="Player" parent="." instance=ExtResource("2")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 7)
+
+[node name="Shadow" type="MeshInstance3D" parent="." node_paths=PackedStringArray("player")]
+cast_shadow = 0
+mesh = SubResource("blob_mesh")
+script = ExtResource("8")
+player = NodePath("../Player")
+
+[node name="ThrustMarker" type="Label3D" parent="." node_paths=PackedStringArray("player")]
+visible = false
+pixel_size = 0.006
+billboard = 1
+no_depth_test = true
+modulate = Color(1, 0.84, 0.28, 1)
+outline_modulate = Color(0.14, 0.11, 0.14, 1)
+text = "▼"
+font_size = 72
+outline_size = 20
+script = ExtResource("9")
+player = NodePath("../Player")
+
+[node name="Camera" type="Camera3D" parent="." node_paths=PackedStringArray("player")]
+current = true
+fov = 62.0
+far = 120.0
+script = ExtResource("6")
+player = NodePath("../Player")
+
+[node name="Impact" type="Node" parent="." node_paths=PackedStringArray("player_3d", "camera")]
+script = ExtResource("7")
+player_3d = NodePath("../Player")
+camera = NodePath("../Camera")
+
+[node name="Lens" type="CanvasLayer" parent="."]
+layer = 0
+
+[node name="Vignette" type="ColorRect" parent="Lens"]
+material = SubResource("vignette")
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+mouse_filter = 2
+
+[node name="Hud" type="CanvasLayer" parent="."]
+
+[node name="Help" type="Label" parent="Hud"]
+offset_left = 24.0
+offset_top = 18.0
+theme_override_colors/font_outline_color = Color(0.14, 0.11, 0.14, 1)
+theme_override_constants/outline_size = 8
+theme_override_font_sizes/font_size = 24

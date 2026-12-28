@@ -1,0 +1,40 @@
+config_version=5
+
+[application]
+
+config/name="Kick G - Prueba del player"
+run/main_scene="res://scenes/menu.tscn"
+config/features=PackedStringArray("4.7", "Forward Plus")
+
+[display]
+
+window/size/viewport_width=1792
+window/size/viewport_height=1008
+window/size/window_width_override=1344
+window/size/window_height_override=756
+window/stretch/mode="canvas_items"
+window/stretch/aspect="expand"
+
+[physics]
+
+common/physics_ticks_per_second=60
+
+[rendering]
+
+anti_aliasing/quality/msaa_3d=2
+lights_and_shadows/directional_shadow/size=4096
+lights_and_shadows/directional_shadow/soft_shadow_filter_quality=3
+lights_and_shadows/positional_shadow/soft_shadow_filter_quality=3
+renderer/rendering_method="forward_plus"
+environment/defaults/default_clear_color=Color(0.56, 0.61, 0.66, 1)
+
+[shader_globals]
+
+mood_tint={
+"type": "color",
+"value": Color(1, 1, 1, 1)
+}
+mood_rim={
+"type": "color",
+"value": Color(1, 1, 1, 0)
+}
